@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8f6f1">
   <meta name="description" content="Discover thoughtfully crafted, timeless jewellery at Aurelia. Made to be worn, loved, and passed on.">
-  <title>Aurelia â€” Modern heirlooms</title>
+  <title>Aurelia — Modern heirlooms</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -281,7 +281,7 @@
 <body>
   <div class="announcement">Complimentary shipping on orders over $150</div>
   <header class="site-header">
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">â˜°</button>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="#collection">Shop all</a>
       <a href="#collection" data-nav-filter="Rings">Rings</a>
@@ -310,7 +310,7 @@
         <p class="hero-copy">Thoughtful pieces for every version of you. Designed with intention, made to be kept forever.</p>
         <a class="button-link" href="#collection">Discover the collection</a>
       </div>
-      <span class="hero-note">Considered design Â· Enduring beauty</span>
+      <span class="hero-note">Considered design · Enduring beauty</span>
     </section>
 
     <section class="benefits" aria-label="Our values">
@@ -353,7 +353,7 @@
       <p>Be first to hear about new pieces, thoughtful stories, and small surprises.</p>
       <form class="newsletter-form" id="newsletter-form">
         <input id="email" type="email" placeholder="Your email address" aria-label="Your email address" required>
-        <button type="submit">Join us&nbsp; â†’</button>
+        <button type="submit">Join us&nbsp; →</button>
       </form>
       <p class="form-message" id="form-message" aria-live="polite"></p>
     </section>
@@ -367,14 +367,14 @@
       <a href="#story">Our story</a>
       <a href="#newsletter">Contact</a>
     </nav>
-    <span>Â© <span id="year"></span> Aurelia</span>
+    <span>© <span id="year"></span> Aurelia</span>
   </footer>
 
   <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
       <div class="cart-header">
         <h2 id="cart-title">Your bag <span class="cart-count" id="drawer-count">(0)</span></h2>
-        <button class="icon-button" id="cart-close" type="button" aria-label="Close shopping bag">Ã—</button>
+        <button class="icon-button" id="cart-close" type="button" aria-label="Close shopping bag">×</button>
       </div>
       <div class="cart-items" id="cart-items"></div>
       <div class="cart-footer">
@@ -390,7 +390,7 @@
           <p class="payment-kicker">Secure demo checkout</p>
           <h2 id="payment-title">Pay with Razorpay</h2>
         </div>
-        <button class="icon-button" id="payment-close" type="button" aria-label="Close checkout">Ã—</button>
+        <button class="icon-button" id="payment-close" type="button" aria-label="Close checkout">×</button>
       </div>
       <div id="payment-form">
         <div class="payment-summary"><span>Order total</span><strong id="payment-total">$0.00</strong></div>
@@ -406,7 +406,7 @@
         <p class="payment-error" id="payment-error" aria-live="polite"></p>
       </div>
       <div class="receipt-success" id="receipt-success" hidden>
-        <span class="receipt-check" aria-hidden="true">âœ“</span>
+        <span class="receipt-check" aria-hidden="true">✓</span>
         <h3>Payment successful</h3>
         <p>Your demo order is confirmed. Download a PDF copy of your receipt.</p>
         <div class="receipt-reference" id="receipt-reference"></div>
@@ -423,7 +423,7 @@
       { id: 2, name: "The Keepsake Hoops", category: "Earrings", price: 96, detail: "Recycled sterling silver", badge: "", image: "photo-1617038220319-276d3cfab638" },
       { id: 3, name: "Luna Pendant", category: "Necklaces", price: 154, detail: "14k gold vermeil", badge: "New", image: "photo-1599643478518-a784e5dc4c8f" },
       { id: 4, name: "Everyday Cuff", category: "Bracelets", price: 118, detail: "Recycled 14k gold vermeil", badge: "", image: "photo-1611652022419-a9419f74343d" },
-      { id: 5, name: "Solitaire Band", category: "Rings", price: 142, detail: "Gold vermeil Â· White zircon", badge: "", image: "photo-1603561596112-0a132b757442" },
+      { id: 5, name: "Solitaire Band", category: "Rings", price: 142, detail: "Gold vermeil · White zircon", badge: "", image: "photo-1603561596112-0a132b757442" },
       { id: 6, name: "Fine Trace Chain", category: "Necklaces", price: 110, detail: "Recycled 14k gold vermeil", badge: "Bestseller", image: "photo-1611591437281-460bfbe1220a" },
       { id: 7, name: "Little Light Studs", category: "Earrings", price: 82, detail: "Recycled sterling silver", badge: "", image: "photo-1630019852942-f89202989a59" },
       { id: 8, name: "Tidepool Bracelet", category: "Bracelets", price: 136, detail: "Recycled 14k gold vermeil", badge: "", image: "photo-1611652022419-a9419f74343d" }
@@ -446,7 +446,7 @@
           <div class="product-image-wrap">
             <img class="product-image" src="${imageUrl(product.image, 700)}" alt="${product.name}" loading="lazy">
             ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-            <button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${product.name} to bag">Add to bag â€” $${product.price}</button>
+            <button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${product.name} to bag">Add to bag — $${product.price}</button>
           </div>
           <div class="product-info">
             <div><h3>${product.name}</h3><p>${product.detail}</p></div>
@@ -472,7 +472,7 @@
       document.getElementById("cart-items").innerHTML = entries.length ? entries.map(({ product, quantity: count }) => `
         <div class="cart-item">
           <img src="${imageUrl(product.image, 180)}" alt="">
-          <div><h3>${product.name}</h3><p>Qty ${count} Â· $${(product.price * count).toFixed(2)}</p></div>
+          <div><h3>${product.name}</h3><p>Qty ${count} · $${(product.price * count).toFixed(2)}</p></div>
           <button class="remove-item" type="button" data-remove="${product.id}" aria-label="Remove ${product.name}">Remove</button>
         </div>`).join("") : '<p class="cart-empty">Your bag is waiting for something lovely.</p>';
     }
@@ -638,7 +638,7 @@
     });
 
     document.getElementById("checkout-button").addEventListener("click", () => {
-      if (!cart.size) showToast("Your bag is empty â€” find a favourite first.");
+      if (!cart.size) showToast("Your bag is empty — find a favourite first.");
       else {
         document.getElementById("payment-total").textContent = document.getElementById("cart-total").textContent;
         document.getElementById("payment-form").hidden = false;
@@ -666,7 +666,7 @@
         })),
         total: Array.from(cart.values()).reduce((sum, item) => sum + item.product.price * item.quantity, 0)
       };
-      document.getElementById("receipt-reference").textContent = completedReceipt.id + " Â· " + method + " Â· $" + completedReceipt.total.toFixed(2);
+      document.getElementById("receipt-reference").textContent = completedReceipt.id + " · " + method + " · $" + completedReceipt.total.toFixed(2);
       document.getElementById("payment-form").hidden = true;
       document.getElementById("receipt-success").hidden = false;
       cart.clear();
