@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25231f">
+  <meta name="description" content="Aurelia jewellery shop administration dashboard demo.">
+  <title>Admin dashboard — Aurelia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#292821;--muted:#89877f;--paper:#f7f6f2;--white:#fff;--line:#ebe9e2;--gold:#a77b45;--green:#517159;--red:#a25047;--sidebar:#25241f;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:13px var(--sans)}
+    button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .demo-banner{padding:9px 18px;background:#f5e9d8;color:#74532c;font-size:10px;text-align:center;letter-spacing:.04em}
+    .layout{display:grid;min-height:calc(100vh - 35px);grid-template-columns:230px minmax(0,1fr)}
+    .sidebar{display:flex;flex-direction:column;padding:27px 16px 18px;background:var(--sidebar);color:#f4f1e9}
+    .brand{display:block;padding:2px 14px 30px;color:white;font:22px var(--serif);letter-spacing:.15em;text-decoration:none}
+    .brand small{display:block;margin-top:5px;color:#aaa69b;font:9px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+    .nav-label{margin:0 14px 10px;color:#9e9a8f;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+    .nav-list{display:grid;gap:5px}.nav-button{display:flex;width:100%;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:5px;background:transparent;color:#c8c5bb;text-align:left;font-size:11px}
+    .nav-button:hover,.nav-button.active{background:#39372f;color:white}.nav-icon{width:17px;color:#c4a276;font-size:15px;text-align:center}
+    .sidebar-bottom{margin-top:auto;padding:22px 14px 2px;border-top:1px solid #444139;color:#aaa69b;font-size:10px;line-height:1.9}.sidebar-bottom a{color:#eee8db;text-decoration:none}
+    .main{min-width:0}.topbar{display:flex;min-height:68px;align-items:center;justify-content:space-between;gap:15px;padding:0 36px;border-bottom:1px solid var(--line);background:var(--white)}
+    .topbar-left,.topbar-actions{display:flex;align-items:center;gap:14px}.breadcrumbs{color:var(--muted);font-size:11px}.breadcrumbs strong{color:var(--ink);font-weight:500}
+    .shop-link{color:var(--muted);text-decoration:none;font-size:10px}.shop-link:hover{color:var(--gold)}.avatar{display:grid;width:31px;height:31px;place-items:center;border-radius:50%;background:#e9e1d3;color:#725738;font-size:10px;font-weight:600}
+    .content{width:min(1200px,100%);margin:0 auto;padding:34px 36px 55px}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:25px}
+    .eyebrow{margin:0 0 7px;color:var(--gold);font-size:9px;letter-spacing:.16em;text-transform:uppercase}h1{margin:0;font:400 34px var(--serif)}
+    .welcome-copy{margin:8px 0 0;color:var(--muted);font-size:11px}.date-label{color:var(--muted);font-size:10px}
+    .view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}
+    .stat-card,.panel{border:1px solid var(--line);background:var(--white)}.stat-card{min-height:117px;padding:18px}
+    .stat-label{color:var(--muted);font-size:10px}.stat-value{display:block;margin:14px 0 8px;font:27px var(--serif)}
+    .stat-note{color:var(--green);font-size:9px}.neutral{color:var(--muted)}
+    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.95fr);gap:15px;margin-bottom:15px}
+    .panel{overflow:hidden}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid var(--line)}
+    .panel-heading h2{margin:0;font-size:12px;font-weight:600}.panel-heading p{margin:5px 0 0;color:var(--muted);font-size:9px}
+    .range-label{padding:7px 9px;border:1px solid var(--line);background:white;color:var(--muted);font-size:9px}
+    .chart-wrap{height:211px;padding:15px 17px 9px}.chart-wrap svg{width:100%;height:100%;overflow:visible}
+    .chart-grid{stroke:#efede7;stroke-width:1}.chart-line{fill:none;stroke:#a77b45;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .chart-fill{fill:url(#chartFill)}.chart-dot{fill:white;stroke:#a77b45;stroke-width:2}.chart-text{fill:#969289;font:9px var(--sans)}
+    .top-products{padding:3px 19px 9px}.top-product{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0eee9}
+    .top-product:last-child{border-bottom:0}.product-thumb{display:grid;width:36px;height:40px;flex:0 0 auto;place-items:center;background:#f1ede5;color:var(--gold);font:17px var(--serif)}
+    .top-product-name{flex:1;min-width:0}.top-product-name strong{display:block;overflow:hidden;font-size:10px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+    .top-product-name span{display:block;margin-top:4px;color:var(--muted);font-size:9px}.sold-count{font-size:10px}
+    .table-tools{display:flex;align-items:center;gap:9px}.search-input,.select-input{min-height:34px;padding:0 10px;border:1px solid var(--line);background:white;color:var(--ink);font-size:10px}
+    .search-input{width:min(235px,45vw)}.select-input{min-width:110px}
+    .table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th{padding:11px 17px;background:#fbfaf7;color:var(--muted);font-size:9px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+    td{padding:13px 17px;border-top:1px solid #f0eee9;font-size:10px;white-space:nowrap}
+    .customer-cell strong,.item-cell strong{display:block;font-size:10px;font-weight:500}.customer-cell span,.item-cell span{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+    .status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:20px;background:#f1eee8;color:#6d675c;font-size:9px}
+    .status:before{width:5px;height:5px;border-radius:50%;background:currentColor;content:""}
+    .status.paid,.status.fulfilled{background:#edf3ee;color:var(--green)}.status.pending{background:#faf1df;color:#97733b}.status.cancelled{background:#f7ecea;color:var(--red)}
+    .row-action,.outline-button,.primary-button{min-height:32px;padding:0 11px;border:1px solid var(--line);background:white;color:var(--ink);font-size:9px}
+    .row-action:hover,.outline-button:hover{border-color:var(--gold);color:var(--gold)}.primary-button{border-color:var(--ink);background:var(--ink);color:white}.primary-button:hover{background:#454239}
+    .table-empty{padding:27px 15px;color:var(--muted);text-align:center}.low-stock{color:var(--red);font-weight:600}
+    .inventory-product{display:flex;align-items:center}.inventory-thumb{display:inline-grid;width:32px;height:36px;margin-right:9px;place-items:center;background:#f1ede5;color:var(--gold);font:15px var(--serif);vertical-align:middle}
+    .pagination-note{padding:12px 17px;border-top:1px solid var(--line);color:var(--muted);font-size:9px}
+    .mobile-nav-toggle{display:none;width:35px;height:35px;border:1px solid var(--line);background:white;font-size:17px}
+    .product-dialog{width:min(440px,calc(100% - 32px));padding:0;border:1px solid var(--line);background:var(--white);color:var(--ink);box-shadow:0 20px 70px #0003}
+    .product-dialog::backdrop{background:#19171499}.product-dialog-header{padding:20px 22px;border-bottom:1px solid var(--line)}
+    .product-dialog-header h2{margin:0;font:25px var(--serif)}.product-dialog-header p{margin:5px 0 0;color:var(--muted);font-size:10px}
+    .product-form{display:grid;gap:14px;padding:20px 22px 22px}.form-field{display:grid;gap:6px}
+    .form-field label{font-size:10px;font-weight:600}.form-field input,.form-field select{width:100%;min-height:39px;padding:0 10px;border:1px solid var(--line);background:white;color:var(--ink);font:11px var(--sans)}
+    .form-error{min-height:15px;margin:0;color:var(--red);font-size:10px}.product-form-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:5px}
+    .product-form-actions button{min-height:36px;padding:0 14px;border:1px solid var(--line);background:white;color:var(--ink);font-size:10px}
+    .product-form-actions .primary-button{border-color:var(--ink);background:var(--ink);color:white}
+    .toast{position:fixed;right:20px;bottom:20px;max-width:calc(100% - 40px);padding:13px 17px;background:var(--ink);color:white;font-size:11px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.toast.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:980px){.layout{grid-template-columns:195px minmax(0,1fr)}.content{padding-right:23px;padding-left:23px}.topbar{padding-right:23px;padding-left:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:minmax(0,1.2fr) minmax(225px,.8fr);gap:11px}}
+    @media(max-width:700px){.layout{display:block}.sidebar{position:fixed;z-index:4;top:35px;bottom:0;left:0;width:245px;box-shadow:12px 0 34px #0002;transform:translateX(-110%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.mobile-nav-toggle{display:inline-grid;place-items:center}.topbar{min-height:60px;padding:0 16px}.topbar-left{gap:12px}.topbar-actions{gap:11px}.content{padding:28px 16px 40px}.page-heading{align-items:flex-start}h1{font-size:30px}.dashboard-grid{grid-template-columns:1fr}.chart-wrap{height:200px}}
+    @media(max-width:430px){.stats{gap:9px}.stat-card{min-height:104px;padding:13px}.stat-value{margin:12px 0 6px;font-size:23px}.date-label{display:none}.page-heading{margin-bottom:19px}.panel-heading{align-items:flex-start;flex-direction:column}.table-tools{width:100%}.search-input{width:100%;flex:1}.select-input{min-width:100px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="demo-banner">DEMO ADMIN PORTAL · Public sample data only — changes are not saved and this is not a secure administration system.</div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./index.html">AURELIA<small>Store administration</small></a>
+      <p class="nav-label">Workspace</p>
+      <nav class="nav-list" aria-label="Administration">
+        <button class="nav-button active" type="button" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-button" type="button" data-view="orders"><span class="nav-icon">▤</span>Orders</button>
+        <button class="nav-button" type="button" data-view="inventory"><span class="nav-icon">◇</span>Inventory</button>
+      </nav>
+      <div class="sidebar-bottom">Sample dashboard · <span id="current-year"></span><br><a href="./index.html">← Back to storefront</a></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Open administration menu" aria-expanded="false">☰</button><div class="breadcrumbs">Aurelia <span aria-hidden="true">/</span> <strong id="breadcrumb-current">Overview</strong></div></div>
+        <div class="topbar-actions"><a class="shop-link" href="./index.html">View storefront ↗</a><span class="avatar" aria-label="Demo administrator">AD</span></div>
+      </header>
+      <div class="content">
+        <section class="view active" id="view-overview" aria-labelledby="page-title">
+          <div class="page-heading"><div><p class="eyebrow">Store overview</p><h1 id="page-title">Good afternoon.</h1><p class="welcome-copy">Here’s what’s happening with your store today.</p></div><span class="date-label" id="today-label"></span></div>
+          <div class="stats">
+            <article class="stat-card"><span class="stat-label">Total sales</span><strong class="stat-value">₹7,78,822</strong><span class="stat-note">↗ 12.8% <span class="neutral">vs. last month</span></span></article>
+            <article class="stat-card"><span class="stat-label">Orders</span><strong class="stat-value">64</strong><span class="stat-note">↗ 8.3% <span class="neutral">vs. last month</span></span></article>
+            <article class="stat-card"><span class="stat-label">Average order value</span><strong class="stat-value">₹12,169</strong><span class="stat-note">↗ 3.2% <span class="neutral">vs. last month</span></span></article>
+            <article class="stat-card"><span class="stat-label">Needs attention</span><strong class="stat-value" id="attention-count">2</strong><span class="neutral">Paid orders to fulfil</span></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel" aria-labelledby="sales-heading">
+              <div class="panel-heading"><div><h2 id="sales-heading">Sales overview</h2><p>Revenue across the last 7 days</p></div><span class="range-label">Last 7 days</span></div>
+              <div class="chart-wrap"><svg viewBox="0 0 560 190" role="img" aria-label="Sample sales trend chart increasing across seven days">
+                <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#b18c60" stop-opacity=".2"/><stop offset="100%" stop-color="#b18c60" stop-opacity="0"/></linearGradient></defs>
+                <line class="chart-grid" x1="42" y1="25" x2="545" y2="25"/><line class="chart-grid" x1="42" y1="68" x2="545" y2="68"/><line class="chart-grid" x1="42" y1="111" x2="545" y2="111"/><line class="chart-grid" x1="42" y1="154" x2="545" y2="154"/>
+                <text class="chart-text" x="2" y="28">₹1.11L</text><text class="chart-text" x="7" y="71">₹74k</text><text class="chart-text" x="7" y="114">₹37k</text><text class="chart-text" x="22" y="157">₹0</text>
+                <path class="chart-fill" d="M55 118 L132 91 L209 103 L286 65 L363 77 L440 42 L522 54 L522 154 L55 154 Z"/><path class="chart-line" d="M55 118 L132 91 L209 103 L286 65 L363 77 L440 42 L522 54"/>
+                <circle class="chart-dot" cx="55" cy="118" r="4"/><circle class="chart-dot" cx="132" cy="91" r="4"/><circle class="chart-dot" cx="209" cy="103" r="4"/><circle class="chart-dot" cx="286" cy="65" r="4"/><circle class="chart-dot" cx="363" cy="77" r="4"/><circle class="chart-dot" cx="440" cy="42" r="4"/><circle class="chart-dot" cx="522" cy="54" r="4"/>
+                <text class="chart-text" x="47" y="177">Mon</text><text class="chart-text" x="124" y="177">Tue</text><text class="chart-text" x="201" y="177">Wed</text><text class="chart-text" x="278" y="177">Thu</text><text class="chart-text" x="355" y="177">Fri</text><text class="chart-text" x="432" y="177">Sat</text><text class="chart-text" x="514" y="177">Sun</text>
+              </svg></div>
+            </section>
+            <section class="panel" aria-labelledby="products-heading">
+              <div class="panel-heading"><div><h2 id="products-heading">Top products</h2><p>Best sellers this month</p></div></div>
+              <div class="top-products">
+                <div class="top-product"><span class="product-thumb">S</span><div class="top-product-name"><strong>Sol Signet Ring</strong><span>Rings</span></div><span class="sold-count">24 sold</span></div>
+                <div class="top-product"><span class="product-thumb">L</span><div class="top-product-name"><strong>Luna Pendant</strong><span>Necklaces</span></div><span class="sold-count">18 sold</span></div>
+                <div class="top-product"><span class="product-thumb">K</span><div class="top-product-name"><strong>The Keepsake Hoops</strong><span>Earrings</span></div><span class="sold-count">16 sold</span></div>
+                <div class="top-product"><span class="product-thumb">F</span><div class="top-product-name"><strong>Fine Trace Chain</strong><span>Necklaces</span></div><span class="sold-count">12 sold</span></div>
+              </div>
+            </section>
+          </div>
+          <section class="panel"><div class="panel-heading"><div><h2>Recent orders</h2><p>A quick look at your latest orders.</p></div><button class="outline-button" type="button" data-go="orders">View all orders</button></div><div class="table-scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody id="recent-orders"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-orders" aria-labelledby="orders-title">
+          <div class="page-heading"><div><p class="eyebrow">Store management</p><h1 id="orders-title">Orders</h1><p class="welcome-copy">Review and update your sample orders.</p></div><button class="outline-button" id="export-orders" type="button">↓ Export CSV</button></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>All orders <span id="order-count"></span></h2><p>Changes in this demo only last until the page is refreshed.</p></div><div class="table-tools"><input class="search-input" id="order-search" type="search" placeholder="Search orders…" aria-label="Search orders"><select class="select-input" id="order-filter" aria-label="Filter orders by status"><option value="All">All statuses</option><option>Paid</option><option>Pending</option><option>Fulfilled</option><option>Cancelled</option></select></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+            <div class="pagination-note">Showing sample order records</div>
+          </section>
+        </section>
+
+        <section class="view" id="view-inventory" aria-labelledby="inventory-title">
+          <div class="page-heading"><div><p class="eyebrow">Store management</p><h1 id="inventory-title">Inventory</h1><p class="welcome-copy">Keep an eye on your sample product stock.</p></div><button class="primary-button" id="add-product" type="button">＋ Add product</button></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Products <span id="product-count"></span></h2><p>Inventory edits here are for preview only.</p></div><div class="table-tools"><input class="search-input" id="product-search" type="search" placeholder="Search products…" aria-label="Search products"><select class="select-input" id="stock-filter" aria-label="Filter products by stock"><option value="All">All stock</option><option value="Low">Low stock</option></select></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody id="inventory-table"></tbody></table></div>
+            <div class="pagination-note">Sample catalog · <span id="low-stock-note"></span></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <div class="product-dialog-header"><h2 id="product-dialog-title">Edit product</h2><p>Update the sample catalog details.</p></div>
+    <form class="product-form" id="product-form">
+      <div class="form-field"><label for="edit-name">Product name</label><input id="edit-name" name="name" type="text" maxlength="80" required></div>
+      <div class="form-field"><label for="edit-category">Category</label><select id="edit-category" name="category" required><option value="Rings">Rings</option><option value="Necklaces">Necklaces</option><option value="Earrings">Earrings</option><option value="Bracelets">Bracelets</option></select></div>
+      <div class="form-field"><label for="edit-price">Price (INR)</label><input id="edit-price" name="price" type="number" min="0" step="1" required></div>
+      <div class="form-field"><label for="edit-stock">Stock quantity</label><input id="edit-stock" name="stock" type="number" min="0" step="1" required></div>
+      <p class="form-error" id="product-form-error" aria-live="polite"></p>
+      <div class="product-form-actions"><button type="button" id="cancel-product-edit">Cancel</button><button class="primary-button" type="submit">Save product</button></div>
+    </form>
+  </dialog>
+  <script>
+    const orders = [
+      {id:"AU-2048",name:"Olivia Bennett",email:"olivia@example.com",date:"Dec 21, 2026",item:"Sol Signet Ring",quantity:1,total:11840,status:"Paid"},
+      {id:"AU-2047",name:"Amara Patel",email:"amara@example.com",date:"Dec 20, 2026",item:"Luna Pendant",quantity:1,total:14244,status:"Pending"},
+      {id:"AU-2046",name:"Sophie Laurent",email:"sophie@example.com",date:"Dec 20, 2026",item:"The Keepsake Hoops",quantity:2,total:17760,status:"Fulfilled"},
+      {id:"AU-2045",name:"Mia Chen",email:"mia@example.com",date:"Dec 19, 2026",item:"Fine Trace Chain",quantity:1,total:10175,status:"Paid"},
+      {id:"AU-2044",name:"Isabella Rossi",email:"isabella@example.com",date:"Dec 18, 2026",item:"Everyday Cuff",quantity:1,total:10915,status:"Cancelled"},
+      {id:"AU-2043",name:"Zara Williams",email:"zara@example.com",date:"Dec 18, 2026",item:"Solitaire Band",quantity:1,total:13135,status:"Pending"}
+    ];
+    const products = [
+      {name:"Sol Signet Ring",category:"Rings",price:11840,stock:12,symbol:"S"},{name:"The Keepsake Hoops",category:"Earrings",price:8880,stock:4,symbol:"K"},
+      {name:"Luna Pendant",category:"Necklaces",price:14244,stock:8,symbol:"L"},{name:"Everyday Cuff",category:"Bracelets",price:10915,stock:3,symbol:"E"},
+      {name:"Solitaire Band",category:"Rings",price:13135,stock:16,symbol:"S"},{name:"Fine Trace Chain",category:"Necklaces",price:10175,stock:2,symbol:"F"},
+      {name:"Little Light Studs",category:"Earrings",price:7585,stock:21,symbol:"L"},{name:"Tidepool Bracelet",category:"Bracelets",price:12580,stock:9,symbol:"T"}
+    ];
+    let toastTimer, editingProductIndex=null;
+    const productDialog=document.getElementById("product-dialog");
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function formatINR(value) {
+      return new Intl.NumberFormat("en-IN", { style:"currency", currency:"INR", maximumFractionDigits:0 }).format(value);
+    }
+    function orderRow(order, includeAction) {
+      return `<tr><td><strong>${order.id}</strong></td><td class="customer-cell"><strong>${order.name}</strong><span>${order.email}</span></td><td>${order.date}</td>
+        ${includeAction?`<td class="item-cell"><strong>${order.item}</strong><span>Qty ${order.quantity}</span></td>`:""}<td>${formatINR(order.total)}</td>
+        <td><span class="status ${order.status.toLowerCase()}">${order.status}</span></td>${includeAction?`<td>${order.status==="Paid"?`<button class="row-action" type="button" data-fulfill="${order.id}">Fulfil</button>`:"—"}</td>`:""}</tr>`;
+    }
+    function renderOrders() {
+      document.getElementById("recent-orders").innerHTML=orders.slice(0,4).map(order=>orderRow(order,false)).join("");
+      const query=document.getElementById("order-search").value.trim().toLowerCase(),filter=document.getElementById("order-filter").value;
+      const visible=orders.filter(order=>[order.id,order.name,order.email,order.item].some(value=>value.toLowerCase().includes(query))&&(filter==="All"||order.status===filter));
+      document.getElementById("order-count").textContent="("+visible.length+")";
+      document.getElementById("orders-table").innerHTML=visible.length?visible.map(order=>orderRow(order,true)).join(""):'<tr><td class="table-empty" colspan="7">No matching orders.</td></tr>';
+      document.getElementById("attention-count").textContent=orders.filter(order=>order.status==="Paid").length;
+    }
+    function renderInventory() {
+      const query=document.getElementById("product-search").value.trim().toLowerCase(),lowOnly=document.getElementById("stock-filter").value==="Low";
+      const visible=products.filter(product=>(product.name.toLowerCase().includes(query)||product.category.toLowerCase().includes(query))&&(!lowOnly||product.stock<5));
+      document.getElementById("product-count").textContent="("+visible.length+")";
+      document.getElementById("inventory-table").innerHTML=visible.length?visible.map(product=>`<tr><td><div class="inventory-product"><span class="inventory-thumb">${escapeHtml(product.symbol)}</span><strong>${escapeHtml(product.name)}</strong></div></td><td>${escapeHtml(product.category)}</td><td>${formatINR(product.price)}</td><td class="${product.stock<5?"low-stock":""}">${product.stock}${product.stock<5?" · Low":""}</td><td><button class="row-action" type="button" data-edit-product="${products.indexOf(product)}">Edit product</button></td></tr>`).join(""):'<tr><td class="table-empty" colspan="5">No matching products.</td></tr>';
+      const count=products.filter(product=>product.stock<5).length;
+      document.getElementById("low-stock-note").textContent=count+" low-stock item"+(count===1?"":"s");
+    }
+    function showToast(message) {
+      const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("visible");
+      window.clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>toast.classList.remove("visible"),2400);
+    }
+    function showView(name) {
+      document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id==="view-"+name));
+      document.querySelectorAll(".nav-button").forEach(button=>button.classList.toggle("active",button.dataset.view===name));
+      document.getElementById("breadcrumb-current").textContent=name.charAt(0).toUpperCase()+name.slice(1);
+      document.getElementById("sidebar").classList.remove("open");document.getElementById("mobile-nav-toggle").setAttribute("aria-expanded","false");
+    }
+    document.querySelectorAll(".nav-button").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
+    document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.go)));
+    document.getElementById("mobile-nav-toggle").addEventListener("click",event=>{
+      const open=document.getElementById("sidebar").classList.toggle("open");event.currentTarget.setAttribute("aria-expanded",String(open));
+      event.currentTarget.setAttribute("aria-label",open?"Close administration menu":"Open administration menu");
+    });
+    document.getElementById("order-search").addEventListener("input",renderOrders);document.getElementById("order-filter").addEventListener("change",renderOrders);
+    document.getElementById("product-search").addEventListener("input",renderInventory);document.getElementById("stock-filter").addEventListener("change",renderInventory);
+    document.getElementById("orders-table").addEventListener("click",event=>{
+      const button=event.target.closest("[data-fulfill]");if(!button)return;const order=orders.find(item=>item.id===button.dataset.fulfill);
+      if(order){order.status="Fulfilled";renderOrders();showToast(order.id+" marked fulfilled in this demo.");}
+    });
+    document.getElementById("inventory-table").addEventListener("click",event=>{
+      const button=event.target.closest("[data-edit-product]");if(!button)return;
+      editingProductIndex=Number(button.dataset.editProduct);
+      const product=products[editingProductIndex];if(!product)return;
+      document.getElementById("product-dialog-title").textContent="Edit product";
+      document.getElementById("edit-name").value=product.name;
+      document.getElementById("edit-category").value=product.category;
+      document.getElementById("edit-price").value=product.price;
+      document.getElementById("edit-stock").value=product.stock;
+      document.getElementById("product-form-error").textContent="";
+      productDialog.showModal();
+      document.getElementById("edit-name").focus();
+    });
+    document.getElementById("add-product").addEventListener("click",()=>{
+      editingProductIndex=null;
+      document.getElementById("product-dialog-title").textContent="Add product";
+      document.getElementById("product-form").reset();
+      document.getElementById("edit-price").value="0";
+      document.getElementById("edit-stock").value="0";
+      document.getElementById("product-form-error").textContent="";
+      productDialog.showModal();
+      document.getElementById("edit-name").focus();
+    });
+    document.getElementById("cancel-product-edit").addEventListener("click",()=>productDialog.close());
+    document.getElementById("product-form").addEventListener("submit",event=>{
+      event.preventDefault();
+      const name=document.getElementById("edit-name").value.trim();
+      const category=document.getElementById("edit-category").value;
+      const price=Number(document.getElementById("edit-price").value);
+      const stock=Number(document.getElementById("edit-stock").value);
+      if(!name||!Number.isInteger(price)||price<0||!Number.isInteger(stock)||stock<0){
+        document.getElementById("product-form-error").textContent="Enter a product name, whole-number INR price, and whole-number stock.";
+        return;
+      }
+      const product={name,category,price,stock,symbol:name.charAt(0).toUpperCase()};
+      if(editingProductIndex===null)products.push(product);
+      else products[editingProductIndex]=product;
+      productDialog.close();
+      renderInventory();
+      showToast(editingProductIndex===null?"Sample product added. Changes are not saved.":"Product updated. Changes are not saved.");
+    });
+    document.getElementById("export-orders").addEventListener("click",()=>{
+      const rows=[["Order","Customer","Email","Date","Item","Quantity","Total (INR)","Status"]];
+      orders.forEach(order=>rows.push([order.id,order.name,order.email,order.date,order.item,String(order.quantity),String(order.total),order.status]));
+      const csv=rows.map(row=>row.map(value=>'"'+value.replace(/"/g,'""')+'"').join(",")).join("\r\n");
+      const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),link=document.createElement("a");
+      link.href=url;link.download="aurelia-demo-orders.csv";document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+    });
+    document.getElementById("today-label").textContent=new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric"}).format(new Date());
+    document.getElementById("current-year").textContent=new Date().getFullYear();renderOrders();renderInventory();
+  </script>
+</body>
+</html>
